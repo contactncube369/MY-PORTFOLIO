@@ -44,43 +44,43 @@ export function AnimatedProfile() {
         className="relative"
         style={{ perspective: 1100 }}
       >
-        {/* Outer ambient pulse halo */}
+        {/* Outer ambient prismatic pulse halo */}
         <div
           aria-hidden="true"
-          className="animate-ambient-pulse pointer-events-none absolute -inset-5 rounded-[2.6rem]"
+          className="animate-ambient-pulse pointer-events-none absolute -inset-6 rounded-full"
           style={{
             background:
-              'radial-gradient(circle at 30% 30%, rgba(0, 240, 255, 0.34), transparent 55%), radial-gradient(circle at 75% 75%, rgba(124, 58, 237, 0.38), transparent 58%)',
-            filter: 'blur(26px)',
+              'radial-gradient(circle at 22% 24%, rgba(255, 94, 126, 0.36), transparent 52%), radial-gradient(circle at 78% 28%, rgba(255, 179, 71, 0.28), transparent 52%), radial-gradient(circle at 70% 80%, rgba(52, 211, 153, 0.26), transparent 54%), radial-gradient(circle at 28% 78%, rgba(168, 85, 247, 0.34), transparent 55%)',
+            filter: 'blur(28px)',
           }}
         />
 
-        {/* 3D Tiltable Squircle Portrait Frame */}
+        {/* 3D Tiltable Circular Portrait Frame (zero squares) */}
         <motion.div
           ref={frameRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
           style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-          whileHover={{ scale: 1.03 }}
+          whileHover={{ scale: 1.035 }}
           transition={{ duration: 0.25 }}
-          className="group relative h-[280px] w-[280px] rounded-[2.25rem] p-[3px] sm:h-[330px] sm:w-[330px] lg:h-[360px] lg:w-[360px]"
+          className="group relative h-[270px] w-[270px] rounded-full p-[3.5px] sm:h-[325px] sm:w-[325px] lg:h-[360px] lg:w-[360px]"
         >
-          {/* Rotating cyan-to-violet conic gradient border ring */}
+          {/* Rotating full-spectrum rainbow conic border ring */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2.25rem]"
+            className="pointer-events-none absolute inset-0 overflow-hidden rounded-full"
           >
             <div
-              className="animate-conic-spin absolute -inset-[50%]"
+              className="animate-conic-spin absolute -inset-[45%]"
               style={{
                 background:
-                  'conic-gradient(from 0deg, #00F0FF, #38BDF8, #7C3AED, #0B0D18, #00F0FF)',
+                  'conic-gradient(from 0deg, #FF5E7E, #FFB347, #34D399, #38BDF8, #A855F7, #FF5E7E)',
               }}
             />
           </div>
 
-          {/* Inner masked portrait */}
-          <div className="relative h-full w-full overflow-hidden rounded-[2.08rem] bg-[#0B0D17] shadow-2xl">
+          {/* Inner masked circular portrait */}
+          <div className="relative h-full w-full overflow-hidden rounded-full bg-[#09080C] shadow-[0_24px_64px_rgba(0,0,0,0.7)]">
             {!imgFailed ? (
               <img
                 src={PROFILE_IMAGE_PATH}
@@ -90,11 +90,11 @@ export function AnimatedProfile() {
                 className="h-full w-full object-cover object-[46%_18%] transition-transform duration-500 ease-out group-hover:scale-105"
               />
             ) : (
-              <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#07070D] p-6 text-center">
-                <span className="font-display text-5xl font-bold tracking-tight text-white">
+              <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#2B1224] via-[#1B1330] to-[#09080C] p-6 text-center">
+                <span className="font-display text-5xl font-bold tracking-tight text-[#FAF7F2]">
                   NC
                 </span>
-                <span className="mt-2 font-mono text-xs text-[#00F0FF]">
+                <span className="rainbow-text mt-2 font-mono text-xs font-medium">
                   {PROFILE.name}
                 </span>
               </div>
@@ -108,24 +108,27 @@ export function AnimatedProfile() {
                 background: useTransform(
                   [sheenX, sheenY],
                   ([x, y]) =>
-                    `radial-gradient(circle at ${x} ${y}, rgba(255, 255, 255, 0.22), transparent 48%)`,
+                    `radial-gradient(circle at ${x} ${y}, rgba(255, 250, 240, 0.24), transparent 50%)`,
                 ),
               }}
             />
 
-            {/* Bottom contrast vignette */}
+            {/* Soft warm vignette at bottom edge */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#07070D]/80 to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#09080C]/80 to-transparent"
             />
           </div>
 
-          {/* Bottom overlapping glassmorphism status pill (requested explicitly) */}
+          {/* Floating borderless availability pill overlapping bottom arc */}
           <div
-            className="absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-[#00F0FF]/35 bg-[#0A0C16]/95 px-4 py-1.5 text-xs font-medium text-white shadow-[0_10px_30px_rgba(0,0,0,0.65)]"
+            className="absolute -bottom-3.5 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[#120E19]/92 px-4 py-1.5 text-xs font-medium text-[#FAF7F2] shadow-[0_12px_32px_rgba(0,0,0,0.72),0_0_24px_rgba(255,94,126,0.22)]"
             style={{ transform: 'translateZ(26px)' }}
           >
-            <span className="h-2 w-2 rounded-full bg-[#00F0FF]" aria-hidden="true" />
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 rounded-full bg-gradient-to-r from-[#FF5E7E] via-[#FFB347] to-[#34D399]"
+            />
             <span>{PROFILE.availability}</span>
           </div>
         </motion.div>

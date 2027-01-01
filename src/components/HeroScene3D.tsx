@@ -27,8 +27,8 @@ function createGlowPointTexture(): THREE.CanvasTexture {
     const half = size / 2;
     const grad = ctx.createRadialGradient(half, half, 0, half, half, half);
     grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-    grad.addColorStop(0.28, 'rgba(210, 248, 255, 0.85)');
-    grad.addColorStop(0.6, 'rgba(0, 240, 255, 0.25)');
+    grad.addColorStop(0.28, 'rgba(255, 232, 245, 0.85)');
+    grad.addColorStop(0.62, 'rgba(255, 179, 71, 0.25)');
     grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, size, size);
@@ -78,7 +78,7 @@ export function HeroScene3D() {
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
-    renderer.setClearColor(0x07070d, 0);
+    renderer.setClearColor(0x09080c, 0);
 
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || window.innerHeight;
@@ -90,7 +90,7 @@ export function HeroScene3D() {
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x07070d, 0.065);
+    scene.fog = new THREE.FogExp2(0x09080c, 0.06);
 
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     const roomEnv = new RoomEnvironment();
@@ -103,20 +103,24 @@ export function HeroScene3D() {
     const baseCameraZ = width < 768 ? 10.6 : 8.4;
     camera.position.set(0, 0.2, baseCameraZ);
 
-    // Warm/cool studio lighting rig with cyan & electric violet accents
-    const hemiLight = new THREE.HemisphereLight(0x88d8ff, 0x1e133a, 0.85);
+    // Warm/cool prismatic lighting rig
+    const hemiLight = new THREE.HemisphereLight(0xffd6e0, 0x2a183b, 0.9);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff1e0, 2.2);
+    const keyLight = new THREE.DirectionalLight(0xfff1dc, 2.2);
     keyLight.position.set(6, 5, 6);
     scene.add(keyLight);
 
-    const cyanRim = new THREE.PointLight(0x00f0ff, 20, 20, 1.8);
-    cyanRim.position.set(-4.5, 2.5, 3);
-    scene.add(cyanRim);
+    const coralRim = new THREE.PointLight(0xff5e7e, 22, 22, 1.8);
+    coralRim.position.set(-4.6, 2.6, 3);
+    scene.add(coralRim);
 
-    const violetRim = new THREE.PointLight(0x7c3aed, 24, 22, 1.8);
-    violetRim.position.set(4.5, -2.2, 2.2);
+    const mintRim = new THREE.PointLight(0x34d399, 20, 22, 1.8);
+    mintRim.position.set(4.6, 1.8, 2.4);
+    scene.add(mintRim);
+
+    const violetRim = new THREE.PointLight(0xa855f7, 24, 22, 1.8);
+    violetRim.position.set(3.5, -2.5, 2.2);
     scene.add(violetRim);
 
     // Disposables tracker
@@ -128,16 +132,16 @@ export function HeroScene3D() {
     coreGroup.position.set(width >= 1024 ? 2.38 : 0, width >= 1024 ? 0.08 : 1.72, 0);
     scene.add(coreGroup);
 
-    // 1. Primary silhouette: Faceted dark titanium icosahedron core
+    // 1. Primary silhouette: Faceted dark plum-obsidian icosahedron core
     const innerGeo = new THREE.IcosahedronGeometry(1.42, 1);
     const innerMat = new THREE.MeshPhysicalMaterial({
-      color: 0x0e1220,
+      color: 0x191224,
       metalness: 0.9,
       roughness: 0.24,
       clearcoat: 1.0,
       clearcoatRoughness: 0.14,
       flatShading: true,
-      envMapIntensity: 1.1,
+      envMapIntensity: 1.15,
     });
     geometries.push(innerGeo);
     materials.push(innerMat);
@@ -147,9 +151,9 @@ export function HeroScene3D() {
     // 2. Glowing inner plasma octahedron heart
     const heartGeo = new THREE.OctahedronGeometry(0.72, 0);
     const heartMat = new THREE.MeshStandardMaterial({
-      color: 0x00f0ff,
-      emissive: 0x00d9ff,
-      emissiveIntensity: 1.4,
+      color: 0xffb347,
+      emissive: 0xff5e7e,
+      emissiveIntensity: 1.35,
       roughness: 0.2,
       metalness: 0.5,
       wireframe: true,
@@ -165,7 +169,7 @@ export function HeroScene3D() {
     const shellGeo = new THREE.IcosahedronGeometry(2.15, 1);
     const shellEdgesGeo = new THREE.EdgesGeometry(shellGeo);
     const shellLinesMat = new THREE.LineBasicMaterial({
-      color: 0x00f0ff,
+      color: 0xf472b6,
       transparent: true,
       opacity: 0.24,
     });
@@ -174,11 +178,11 @@ export function HeroScene3D() {
     const shellLines = new THREE.LineSegments(shellEdgesGeo, shellLinesMat);
     coreGroup.add(shellLines);
 
-    // 4. Precision orbital gyro rings (varied roughness/metalness)
+    // 4. Precision orbital gyro rings in prismatic rainbow hues
     const ringConfigs = [
-      { radius: 2.32, tube: 0.016, color: 0x00f0ff, emissive: 0x00c8e8, rx: 1.18, ry: 0.42, opacity: 0.56 },
-      { radius: 2.68, tube: 0.013, color: 0x7c3aed, emissive: 0x6d28d9, rx: -0.78, ry: 0.96, opacity: 0.48 },
-      { radius: 2.98, tube: 0.009, color: 0xe2e8f0, emissive: 0x38bdf8, rx: 0.42, ry: -1.1, opacity: 0.28 },
+      { radius: 2.32, tube: 0.016, color: 0xff5e7e, emissive: 0xf43f5e, rx: 1.18, ry: 0.42, opacity: 0.58 },
+      { radius: 2.68, tube: 0.013, color: 0x34d399, emissive: 0x10b981, rx: -0.78, ry: 0.96, opacity: 0.5 },
+      { radius: 2.98, tube: 0.01, color: 0xffb347, emissive: 0xa855f7, rx: 0.42, ry: -1.1, opacity: 0.34 },
     ];
     const rings: THREE.Mesh[] = [];
     ringConfigs.forEach((cfg) => {
@@ -200,7 +204,7 @@ export function HeroScene3D() {
       rings.push(ring);
     });
 
-    // 5. Neural nodes distributed around a spherical shell using InstancedMesh
+    // 5. Neural nodes distributed around a spherical shell in rainbow spectrum
     const rand = seededRandom(36927);
     const nodeCount = 54;
     const nodePositions: THREE.Vector3[] = [];
@@ -209,16 +213,15 @@ export function HeroScene3D() {
       color: 0xffffff,
       roughness: 0.25,
       metalness: 0.4,
-      emissive: 0x164e63,
-      emissiveIntensity: 0.9,
+      emissive: 0x3b1d45,
+      emissiveIntensity: 0.85,
     });
     geometries.push(nodeGeo);
     materials.push(nodeMat);
 
     const nodesMesh = new THREE.InstancedMesh(nodeGeo, nodeMat, nodeCount);
-    const palette = [0x00f0ff, 0x7c3aed, 0xe8f4ff];
+    const palette = [0xff5e7e, 0xffb347, 0x34d399, 0x38bdf8, 0xa855f7];
     for (let i = 0; i < nodeCount; i++) {
-      // Golden spiral distribution with subtle radial variance
       const phi = Math.acos(1 - (2 * (i + 0.5)) / nodeCount);
       const theta = Math.PI * (1 + Math.sqrt(5)) * i;
       const radius = 2.15 + (rand() - 0.5) * 0.62;
@@ -243,11 +246,10 @@ export function HeroScene3D() {
     nodesMesh.computeBoundingSphere();
     coreGroup.add(nodesMesh);
 
-    // 6. Synaptic edges linking nearby neural nodes
+    // 6. Synaptic edges linking nearby neural nodes in rainbow blends
     const synPositions: number[] = [];
     const synColors: number[] = [];
-    const cCyan = new THREE.Color(0x00f0ff);
-    const cViolet = new THREE.Color(0x7c3aed);
+    const synPalette = palette.map((hex) => new THREE.Color(hex));
     for (let i = 0; i < nodeCount; i++) {
       for (let j = i + 1; j < nodeCount; j++) {
         const dist = nodePositions[i].distanceTo(nodePositions[j]);
@@ -260,8 +262,9 @@ export function HeroScene3D() {
             nodePositions[j].y,
             nodePositions[j].z,
           );
-          const blend = (i + j) % 2 === 0 ? cCyan : cViolet;
-          synColors.push(blend.r, blend.g, blend.b, cViolet.r, cViolet.g, cViolet.b);
+          const cA = synPalette[i % synPalette.length];
+          const cB = synPalette[j % synPalette.length];
+          synColors.push(cA.r, cA.g, cA.b, cB.r, cB.g, cB.b);
         }
       }
     }
@@ -271,7 +274,7 @@ export function HeroScene3D() {
     const synMat = new THREE.LineBasicMaterial({
       vertexColors: true,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.3,
       blending: THREE.AdditiveBlending,
     });
     geometries.push(synGeo);
@@ -279,7 +282,7 @@ export function HeroScene3D() {
     const synapses = new THREE.LineSegments(synGeo, synMat);
     coreGroup.add(synapses);
 
-    // 7. Ambient orbiting particle field across hero depth
+    // 7. Ambient orbiting rainbow particle field across hero depth
     const particleCount = 260;
     const pPositions = new Float32Array(particleCount * 3);
     const pColors = new Float32Array(particleCount * 3);
@@ -291,14 +294,7 @@ export function HeroScene3D() {
       pPositions[i * 3 + 1] = spreadY;
       pPositions[i * 3 + 2] = spreadZ;
 
-      const pick = rand();
-      if (pick < 0.45) {
-        _tempColor.setHex(0x00f0ff);
-      } else if (pick < 0.8) {
-        _tempColor.setHex(0x7c3aed);
-      } else {
-        _tempColor.setHex(0xdbeafe);
-      }
+      _tempColor.setHex(palette[Math.floor(rand() * palette.length)]);
       pColors[i * 3] = _tempColor.r;
       pColors[i * 3 + 1] = _tempColor.g;
       pColors[i * 3 + 2] = _tempColor.b;
@@ -490,7 +486,13 @@ export function HeroScene3D() {
         aria-hidden="true"
         data-testid="hero-3d-fallback"
       >
-        <div className="absolute right-[10%] top-[18%] h-[420px] w-[420px] rounded-full bg-gradient-to-br from-[#00F0FF]/18 via-[#7C3AED]/16 to-transparent blur-3xl" />
+        <div
+          className="absolute right-[10%] top-[18%] h-[420px] w-[420px] rounded-full opacity-40 blur-3xl"
+          style={{
+            background:
+              'radial-gradient(circle at 30% 30%, rgba(255,94,126,0.35), rgba(255,179,71,0.28) 38%, rgba(52,211,153,0.22) 66%, rgba(168,85,247,0.28) 85%, transparent 100%)',
+          }}
+        />
       </div>
     );
   }

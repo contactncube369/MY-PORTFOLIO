@@ -41,14 +41,14 @@ export function MagneticButton({
 
   const baseStyles =
     variant === 'primary'
-      ? 'bg-gradient-to-r from-[#00F0FF] to-[#7C3AED] text-[#05060C] font-semibold shadow-[0_0_28px_rgba(0,240,255,0.25)] hover:shadow-[0_0_38px_rgba(0,240,255,0.42)]'
-      : 'border border-white/15 bg-[#101220]/90 text-white font-medium hover:border-[#00F0FF]/55 hover:bg-[#15192B]';
+      ? 'bg-gradient-to-r from-[#FF6B8B] via-[#FFB347] to-[#A855F7] text-[#09080C] font-semibold shadow-[0_8px_30px_rgba(255,107,139,0.28)] hover:shadow-[0_10px_38px_rgba(255,179,71,0.38)]'
+      : 'bg-white/[0.07] text-[#FAF7F2] font-medium hover:bg-white/[0.14] hover:text-white';
 
-  const sharedClass = `inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-xl px-6 py-3 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] ${baseStyles} ${className}`;
+  const sharedClass = `inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-full px-6 py-3 text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB347] ${baseStyles} ${className}`;
 
   const style: React.CSSProperties = {
     transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
-    transition: 'transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease',
+    transition: 'transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease, background-color 200ms ease',
   };
 
   if (href) {

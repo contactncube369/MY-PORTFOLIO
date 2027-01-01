@@ -42,12 +42,12 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-200 ${
         scrolled
-          ? 'border-b border-white/10 bg-[#07070D]/92 shadow-[0_8px_30px_rgba(0,0,0,0.45)]'
-          : 'border-b border-transparent bg-[#07070D]/65'
+          ? 'bg-[#09080C]/90 shadow-[0_10px_34px_rgba(0,0,0,0.5)]'
+          : 'bg-[#09080C]/55'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-6 lg:px-8">
-        {/* Zone 1: Subtle avatar + single-line Brand wordmark */}
+        {/* Subtle circular rainbow-ring avatar + single-line Brand wordmark */}
         <a
           href="#top"
           onClick={(e) => {
@@ -55,20 +55,22 @@ export function Navbar() {
             setMobileOpen(false);
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="flex shrink-0 items-center gap-2.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] rounded-lg"
+          className="flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB347]"
         >
-          <img
-            src={PROFILE_IMAGE_PATH}
-            alt=""
-            referrerPolicy="no-referrer"
-            className="h-8 w-8 rounded-full border border-[#00F0FF]/40 object-cover object-[46%_18%]"
-          />
-          <span className="font-display text-base font-bold tracking-tight text-white">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-tr from-[#FF5E7E] via-[#FFB347] to-[#A855F7] p-[1.5px]">
+            <img
+              src={PROFILE_IMAGE_PATH}
+              alt=""
+              referrerPolicy="no-referrer"
+              className="h-full w-full rounded-full object-cover object-[46%_18%]"
+            />
+          </span>
+          <span className="font-display text-base font-bold tracking-tight text-[#FAF7F2]">
             {PROFILE.name}
           </span>
         </a>
 
-        {/* Zone 2: Desktop smooth-scroll nav links */}
+        {/* Desktop smooth-scroll nav links */}
         <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
           {NAV_LINKS.map((link) => {
             const isActive = activeId === link.href.slice(1);
@@ -77,15 +79,15 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className={`relative shrink-0 whitespace-nowrap py-1 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] rounded ${
-                  isActive ? 'text-[#00F0FF]' : 'text-[#CBD5E1] hover:text-white'
+                className={`relative shrink-0 whitespace-nowrap py-1 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB347] rounded ${
+                  isActive ? 'rainbow-text font-semibold' : 'text-[#C8C2CC] hover:text-[#FAF7F2]'
                 }`}
               >
                 {link.label}
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-underline"
-                    className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-gradient-to-r from-[#00F0FF] to-[#7C3AED]"
+                    className="rainbow-hairline absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full"
                     transition={{ type: 'spring', stiffness: 360, damping: 30 }}
                   />
                 )}
@@ -94,19 +96,27 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Zone 3: Mobile menu button (hidden on md+) */}
+        {/* Mobile menu button (unboxed circular icon) */}
         <div className="flex shrink-0 items-center md:hidden">
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#101220] text-white transition-colors hover:border-[#00F0FF]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#FAF7F2] transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB347]"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
+
+      {/* Subtle rainbow bottom hairline when scrolled */}
+      <div
+        aria-hidden="true"
+        className={`rainbow-rule-fade h-px w-full transition-opacity duration-300 ${
+          scrolled ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
 
       {/* Mobile Drawer */}
       <AnimatePresence>
@@ -117,9 +127,9 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="border-b border-white/10 bg-[#0A0B14]/98 px-5 pb-5 pt-3 md:hidden"
+            className="bg-[#0B0910]/96 px-5 pb-5 pt-3 md:hidden"
           >
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col">
               {NAV_LINKS.map((link) => {
                 const isActive = activeId === link.href.slice(1);
                 return (
@@ -127,10 +137,10 @@ export function Navbar() {
                     key={link.href}
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                    className={`border-b border-white/[0.06] py-3 text-sm font-medium transition-colors last:border-b-0 ${
                       isActive
-                        ? 'bg-[#00F0FF]/10 text-[#00F0FF]'
-                        : 'text-[#CBD5E1] hover:bg-white/5 hover:text-white'
+                        ? 'rainbow-text font-semibold'
+                        : 'text-[#C8C2CC] hover:text-[#FAF7F2]'
                     }`}
                   >
                     {link.label}

@@ -18,7 +18,6 @@ import {
   countProjectsByCategory,
   filterProjectsByCategory,
 } from '../utils/portfolioLogic';
-import { TiltCard } from './TiltCard';
 
 function getCategoryIcon(category: ProjectItem['category']) {
   if (category === 'AI & LLMs') return Brain;
@@ -26,11 +25,19 @@ function getCategoryIcon(category: ProjectItem['category']) {
   return Cpu;
 }
 
-function getCategoryAccent(category: ProjectItem['category']) {
-  if (category === 'AI & LLMs') return 'text-[#00F0FF] bg-[#00F0FF]/12';
-  if (category === 'Cybersecurity & Networking') return 'text-[#C4B5FD] bg-[#7C3AED]/20';
-  return 'text-[#7DD3FC] bg-[#38BDF8]/15';
+function getCategoryColor(category: ProjectItem['category']) {
+  if (category === 'AI & LLMs') return 'text-[#FF6B8B]';
+  if (category === 'Cybersecurity & Networking') return 'text-[#34D399]';
+  return 'text-[#38BDF8]';
 }
+
+const INDEX_COLORS = [
+  'text-[#FF6B8B]',
+  'text-[#FFB347]',
+  'text-[#34D399]',
+  'text-[#38BDF8]',
+  'text-[#C084FC]',
+];
 
 export function ProjectsSection() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
@@ -63,7 +70,7 @@ export function ProjectsSection() {
   return (
     <section id="projects" className="relative scroll-mt-20 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start gap-6">
+        <div className="flex flex-col items-start gap-8">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -71,22 +78,22 @@ export function ProjectsSection() {
             transition={{ duration: 0.6 }}
             className="max-w-2xl"
           >
-            <p className="font-mono text-xs font-medium tracking-wider text-[#00F0FF]">
+            <p className="font-mono text-xs font-medium tracking-wider text-[#34D399]">
               03. Projects Showcase
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#FAF7F2] sm:text-4xl">
               Selected engineering systems & research
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#AEB9CF] sm:text-base">
-              Click any card to inspect the architecture, engineering highlights, and stack.
+            <p className="mt-3 text-sm leading-relaxed text-[#CFC8D4] sm:text-base">
+              Select any entry below to inspect its architecture, engineering highlights, and stack.
             </p>
           </motion.div>
 
-          {/* Interactive Filter Tabs */}
+          {/* Open Underline Filter Tabs (zero boxed tab container) */}
           <div
             role="tablist"
             aria-label="Filter projects by domain"
-            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-[#0D0F1B]/90 p-1.5 sm:flex-nowrap"
+            className="flex w-full flex-wrap items-center gap-x-7 gap-y-3 border-b border-white/10 pb-0.5 sm:flex-nowrap"
           >
             {PROJECT_CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
@@ -97,85 +104,94 @@ export function ProjectsSection() {
                   type="button"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(category)}
-                  className={`relative shrink-0 whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] ${
+                  className={`relative shrink-0 whitespace-nowrap pb-3 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB347] rounded-sm ${
                     isActive
-                      ? 'bg-gradient-to-r from-[#00F0FF]/20 to-[#7C3AED]/28 text-white shadow-[inset_0_0_0_1px_rgba(0,240,255,0.4)]'
-                      : 'text-[#94A3B8] hover:text-white'
+                      ? 'rainbow-text font-semibold'
+                      : 'text-[#9E95A8] hover:text-[#FAF7F2]'
                   }`}
                 >
                   <span>{category}</span>
-                  <span className="ml-1.5 font-mono text-[11px] tabular-nums text-[#7E8AA3]">
+                  <span className="ml-1.5 font-mono text-[11px] tabular-nums text-[#8C8396]">
                     {counts[category]}
                   </span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="projects-tab-underline"
+                      className="rainbow-hairline absolute inset-x-0 -bottom-[1px] h-[2px] rounded-full"
+                      transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                    />
+                  )}
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Filterable Bento / 3D-Tilt Project Grid */}
-        <motion.div
-          layout
-          className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
-        >
+        {/* Open Editorial Numbered Ledger (zero cards, zero squares) */}
+        <motion.div layout className="mt-2 flex flex-col">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => {
               const Icon = getCategoryIcon(project.category);
-              const accentClass = getCategoryAccent(project.category);
-              const isWide =
-                activeCategory === 'All' && project.featured && index === 0;
+              const colorClass = getCategoryColor(project.category);
+              const numColor = INDEX_COLORS[index % INDEX_COLORS.length];
+              const numberLabel = String(index + 1).padStart(2, '0');
 
               return (
                 <motion.div
                   key={project.id}
                   layout
-                  initial={{ opacity: 0, scale: 0.96, y: 14 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                  className={isWide ? 'md:col-span-2 lg:col-span-2' : ''}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  className="group relative border-b border-white/10"
                 >
-                  <TiltCard
-                    asButton
-                    maxTilt={4.5}
-                    ariaLabel={`View details for ${project.title}`}
+                  {/* Subtle hover rainbow bottom highlight */}
+                  <span
+                    aria-hidden="true"
+                    className="rainbow-hairline pointer-events-none absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
+                  />
+
+                  <button
+                    type="button"
+                    aria-label={`View details for ${project.title}`}
                     onClick={() => setSelectedProject(project)}
-                    className="glass-panel glass-panel-hover group flex h-full flex-col justify-between rounded-2xl p-6"
+                    className="flex w-full flex-col gap-4 py-7 text-left transition-transform duration-200 hover:translate-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB347] rounded md:grid md:grid-cols-12 md:items-start md:gap-6"
                   >
-                    <div>
-                      <div className="flex items-start justify-between gap-4">
-                        <span
-                          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${accentClass}`}
-                        >
-                          <Icon className="h-5 w-5" />
-                        </span>
-                        <div className="flex items-center gap-2 font-mono text-xs text-[#94A3B8]">
-                          <span>{project.year}</span>
-                          <ArrowUpRight className="h-4 w-4 text-[#64748B] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#00F0FF]" />
-                        </div>
-                      </div>
+                    {/* Index & Category */}
+                    <div className="flex items-center gap-3 md:col-span-3 md:flex-col md:items-start md:gap-2">
+                      <span className={`font-mono text-sm font-semibold tabular-nums ${numColor}`}>
+                        {numberLabel}
+                      </span>
+                      <span className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-medium ${colorClass}`}>
+                        <Icon className="h-3.5 w-3.5 shrink-0" />
+                        <span>{project.category}</span>
+                      </span>
+                    </div>
 
-                      <p className="mt-5 font-mono text-[11px] font-medium text-[#7E8AA3]">
-                        {project.category}
-                      </p>
-
-                      <h3 className="mt-1.5 font-display text-xl font-semibold leading-snug text-white transition-colors group-hover:text-[#E6FCFF]">
+                    {/* Title, Description & Flowing Stack */}
+                    <div className="md:col-span-7">
+                      <h3 className="font-display text-xl font-semibold leading-snug text-[#FAF7F2] transition-colors group-hover:text-white sm:text-2xl">
                         {project.title}
                       </h3>
-
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#A7B3CA]">
+                      <p className="mt-2 text-sm leading-relaxed text-[#C2BAC9]">
                         {project.shortDescription}
                       </p>
+                      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] text-[#9E95A8]">
+                        {project.tech.map((techItem) => (
+                          <span key={techItem} className="whitespace-nowrap">
+                            {techItem}
+                          </span>
+                        ))}
+                      </div>
                     </div>
 
-                    <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-white/8 pt-4 font-mono text-[11px] text-[#8FA0BE]">
-                      {project.tech.map((techItem) => (
-                        <span key={techItem} className="whitespace-nowrap">
-                          {techItem}
-                        </span>
-                      ))}
+                    {/* Year & Arrow */}
+                    <div className="flex items-center gap-2 font-mono text-xs text-[#9E95A8] md:col-span-2 md:justify-end md:pt-1">
+                      <span>{project.year}</span>
+                      <ArrowUpRight className="h-4.5 w-4.5 text-[#8C8396] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#FFB347]" />
                     </div>
-                  </TiltCard>
+                  </button>
                 </motion.div>
               );
             })}
@@ -183,7 +199,7 @@ export function ProjectsSection() {
         </motion.div>
       </div>
 
-      {/* Accessible Project Detail Modal */}
+      {/* Accessible Borderless Project Detail Modal */}
       <AnimatePresence>
         {selectedProject && (
           <motion.div
@@ -199,73 +215,79 @@ export function ProjectsSection() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="project-modal-title"
-              initial={{ opacity: 0, scale: 0.94, y: 16 }}
+              initial={{ opacity: 0, scale: 0.95, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#00F0FF]/35 bg-[#0C0E19] p-6 shadow-[0_32px_90px_rgba(0,0,0,0.85)] sm:p-8"
+              className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-[2rem] bg-[#110D18]/98 p-6 shadow-[0_36px_96px_rgba(0,0,0,0.88),0_0_50px_rgba(168,85,247,0.16)] sm:p-9"
             >
+              {/* Delicate rainbow shimmer line along top */}
+              <div
+                aria-hidden="true"
+                className="rainbow-hairline absolute inset-x-10 top-0 h-[2px] rounded-full"
+              />
+
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close project details"
-                className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-[#141728] text-[#CBD5E1] transition-colors hover:border-[#00F0FF]/55 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+                className="absolute right-5 top-5 inline-flex h-10 w-10 items-center justify-center rounded-full text-[#C8C2CC] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB347]"
               >
                 <X className="h-5 w-5" />
               </button>
 
               <div className="pr-12">
-                <p className="font-mono text-xs text-[#00F0FF]">
+                <p className="rainbow-text inline-block font-mono text-xs font-medium">
                   {selectedProject.category} · {selectedProject.year}
                 </p>
                 <h3
                   id="project-modal-title"
-                  className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl"
+                  className="mt-2 font-display text-2xl font-bold tracking-tight text-[#FAF7F2] sm:text-3xl"
                 >
                   {selectedProject.title}
                 </h3>
               </div>
 
-              <p className="mt-4 text-sm leading-relaxed text-[#C2CCE0] sm:text-base">
+              <p className="mt-4 text-sm leading-relaxed text-[#D0C8D6] sm:text-base">
                 {selectedProject.fullDescription}
               </p>
 
-              <div className="mt-6">
-                <h4 className="font-mono text-xs font-medium text-[#94A3B8]">
+              <div className="mt-7">
+                <h4 className="font-mono text-xs font-medium text-[#9E95A8]">
                   Key Engineering Highlights
                 </h4>
-                <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#DCE4F3]">
-                  {selectedProject.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00F0FF]" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
+                <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#EBE6F0]">
+                  {selectedProject.highlights.map((item, hIdx) => {
+                    const iconColor = INDEX_COLORS[hIdx % INDEX_COLORS.length];
+                    return (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <CheckCircle2 className={`mt-0.5 h-4 w-4 shrink-0 ${iconColor}`} />
+                        <span>{item}</span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
 
               <div className="mt-7 border-t border-white/10 pt-5">
-                <h4 className="font-mono text-xs font-medium text-[#94A3B8]">
+                <h4 className="font-mono text-xs font-medium text-[#9E95A8]">
                   Technologies Used
                 </h4>
-                <div className="mt-3 flex flex-wrap gap-2">
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-[#E4DFEA]">
                   {selectedProject.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-[#E2E8F0]"
-                    >
+                    <span key={t} className="whitespace-nowrap">
                       {t}
                     </span>
                   ))}
                 </div>
               </div>
 
-              <div className="mt-7 flex justify-end">
+              <div className="mt-8 flex justify-end">
                 <button
                   type="button"
                   onClick={() => setSelectedProject(null)}
-                  className="rounded-xl border border-white/15 bg-[#15192B] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-[#00F0FF]/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+                  className="rounded-full bg-white/[0.08] px-6 py-2.5 text-sm font-medium text-[#FAF7F2] transition-colors hover:bg-white/[0.15] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB347]"
                 >
                   Close
                 </button>

@@ -12,9 +12,11 @@ interface TrailParticle {
 }
 
 const COLORS = [
-  '0, 240, 255',   // Cyan
-  '124, 58, 237',  // Electric violet
-  '186, 230, 253', // Crisp ice white
+  '255, 94, 126',  // Coral rose
+  '255, 179, 71',  // Warm amber
+  '52, 211, 153',  // Mint green
+  '56, 189, 248',  // Sky blue
+  '168, 85, 247',  // Violet
 ];
 
 /**
@@ -122,13 +124,14 @@ export function CursorGlow() {
       glowY += (pointerY - glowY) * 0.14;
       glowOpacity += (targetOpacity - glowOpacity) * 0.12;
 
-      // 1. Soft flowing ambient gradient glow (no hard ring or circle edge)
+      // 1. Soft flowing rainbow ambient gradient glow (no hard ring or circle edge)
       if (glowOpacity > 0.01) {
-        const glowRadius = 190;
+        const glowRadius = 210;
         const glow = ctx.createRadialGradient(glowX, glowY, 0, glowX, glowY, glowRadius);
-        glow.addColorStop(0, `rgba(0, 240, 255, ${(0.12 * glowOpacity).toFixed(3)})`);
-        glow.addColorStop(0.42, `rgba(124, 58, 237, ${(0.075 * glowOpacity).toFixed(3)})`);
-        glow.addColorStop(1, 'rgba(7, 7, 13, 0)');
+        const activeColor = COLORS[Math.floor((glowX + glowY) * 0.012) % COLORS.length];
+        glow.addColorStop(0, `rgba(${activeColor}, ${(0.12 * glowOpacity).toFixed(3)})`);
+        glow.addColorStop(0.45, `rgba(168, 85, 247, ${(0.065 * glowOpacity).toFixed(3)})`);
+        glow.addColorStop(1, 'rgba(9, 8, 12, 0)');
         ctx.fillStyle = glow;
         ctx.fillRect(glowX - glowRadius, glowY - glowRadius, glowRadius * 2, glowRadius * 2);
       }
@@ -146,15 +149,15 @@ export function CursorGlow() {
         }
       }
 
-      // 3. Connect nearby trailing particles with faint filaments
+      // 3. Connect nearby trailing particles with rainbow filaments
       for (let i = 0; i < particles.length; i++) {
         const a = particles[i];
         for (let j = i + 1; j < particles.length; j++) {
           const b = particles[j];
           const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 68) {
-            const lineAlpha = Math.min(a.life, b.life) * (1 - d / 68) * 0.3;
-            ctx.strokeStyle = `rgba(0, 240, 255, ${lineAlpha.toFixed(3)})`;
+          if (d < 70) {
+            const lineAlpha = Math.min(a.life, b.life) * (1 - d / 70) * 0.32;
+            ctx.strokeStyle = `rgba(${a.color}, ${lineAlpha.toFixed(3)})`;
             ctx.lineWidth = 0.85;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);

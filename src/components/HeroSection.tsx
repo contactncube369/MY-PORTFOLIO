@@ -64,32 +64,13 @@ export function HeroSection() {
       id="top"
       className="relative flex min-h-screen items-center overflow-hidden pt-20 pb-16 sm:pt-24 sm:pb-20"
     >
-      {/* Subtle layered obsidian aurora meshes */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div
-          className="animate-aurora-slow absolute -left-24 top-16 h-[420px] w-[420px] rounded-full opacity-40"
-          style={{
-            background: 'radial-gradient(circle, rgba(0, 240, 255, 0.2), transparent 68%)',
-            filter: 'blur(72px)',
-          }}
-        />
-        <div
-          className="animate-aurora-slow absolute -right-24 bottom-12 h-[480px] w-[480px] rounded-full opacity-45"
-          style={{
-            background: 'radial-gradient(circle, rgba(124, 58, 237, 0.26), transparent 68%)',
-            filter: 'blur(82px)',
-            animationDelay: '-7s',
-          }}
-        />
-      </div>
-
-      {/* Interactive Three.js 3D Neural Network Core */}
+      {/* Interactive Three.js 3D Rainbow Neural Core */}
       <HeroScene3D />
 
-      {/* Readability scrim over WebGL on desktop left & mobile bottom */}
+      {/* Warm obsidian directional readability scrim over WebGL */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07070D]/90 via-[#07070D]/55 to-transparent lg:bg-gradient-to-r lg:from-[#07070D]/88 lg:via-[#07070D]/48 lg:to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09080C]/86 via-[#09080C]/48 to-transparent lg:bg-gradient-to-r lg:from-[#09080C]/84 lg:via-[#09080C]/44 lg:to-transparent"
       />
 
       {/* Foreground Split Content */}
@@ -101,32 +82,35 @@ export function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span className="inline-flex items-center rounded-full border border-[#00F0FF]/30 bg-[#0A111C]/90 px-4 py-1.5 font-mono text-xs font-medium tracking-wide text-[#7CF7FF]">
-            {PROFILE.badge}
-          </span>
+          {/* Unboxed eyebrow text with small rainbow bar */}
+          <p className="inline-flex items-center gap-3 font-mono text-xs font-medium tracking-wider text-[#E6DCEB]">
+            <span
+              aria-hidden="true"
+              className="h-[2px] w-7 rounded-full bg-gradient-to-r from-[#FF5E7E] via-[#FFB347] to-[#34D399]"
+            />
+            <span>{PROFILE.badge}</span>
+          </p>
 
           <h1
-            className="mt-5 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl"
+            className="mt-5 font-display text-4xl font-bold tracking-tight text-[#FAF7F2] sm:text-5xl lg:text-6xl"
             style={{ textWrap: 'balance' }}
           >
             {PROFILE.name}
           </h1>
 
-          {/* Animated Typing Subtitle */}
+          {/* Animated Typing Subtitle in full rainbow spectrum */}
           <div
             className="mt-3 flex min-h-[2.25rem] items-center font-display text-xl font-medium sm:text-2xl"
             aria-live="polite"
           >
-            <span className="bg-gradient-to-r from-[#00F0FF] via-[#7DD3FC] to-[#A78BFA] bg-clip-text text-transparent">
-              {typedRole}
-            </span>
+            <span className="rainbow-text">{typedRole}</span>
             <span
               aria-hidden="true"
-              className="ml-1 inline-block h-6 w-[2px] bg-[#00F0FF]"
+              className="ml-1 inline-block h-6 w-[2px] rounded-full bg-gradient-to-b from-[#FF5E7E] via-[#FFB347] to-[#A855F7]"
             />
           </div>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#B8C2D6] sm:text-[17px]">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#CFC8D4] sm:text-[17px]">
             {PROFILE.bio}
           </p>
 
@@ -142,16 +126,20 @@ export function HeroSection() {
             </MagneticButton>
           </div>
 
-          {/* Social Links Bar */}
+          {/* Open Social Links Bar */}
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <SocialLinksBar />
-            <span className="font-mono text-xs text-[#7E8AA3]">
+            <span
+              aria-hidden="true"
+              className="hidden h-3.5 w-px bg-white/15 sm:inline-block"
+            />
+            <span className="font-mono text-xs text-[#9E95A8]">
               {PROFILE.location}
             </span>
           </div>
         </motion.div>
 
-        {/* Animated Profile Portrait Column */}
+        {/* Animated Circular Profile Portrait Column */}
         <div className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end">
           <AnimatedProfile />
         </div>
