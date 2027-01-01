@@ -205,9 +205,11 @@ export function PenguChatbot() {
       };
 
       if (!res.ok) {
-        setErrorMsg(
-          data.error ?? 'Pengu ran into a hiccup reaching Gemini. Please try again.',
-        );
+        const fallback =
+          res.status === 404
+            ? "Pengu's chat API (/api/chat) is not available on this deployment yet. Please redeploy with the latest changes."
+            : 'Pengu ran into a hiccup reaching Gemini. Please try again.';
+        setErrorMsg(data.error ?? fallback);
         return;
       }
 
