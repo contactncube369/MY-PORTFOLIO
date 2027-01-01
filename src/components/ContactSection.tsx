@@ -3,7 +3,6 @@ import {
   CheckCircle2,
   Mail,
   MapPin,
-  Phone,
   Send,
   X,
 } from 'lucide-react';
@@ -89,7 +88,7 @@ export function ContactSection() {
                   Direct Contact
                 </h3>
                 <p className="mt-2 text-sm text-[#B8B0C0]">
-                  Reach out directly via email or phone, or connect on social platforms.
+                  Reach out directly via email, or connect on social platforms.
                 </p>
 
                 <div className="mt-8 space-y-6 border-t border-white/10 pt-7">
@@ -112,19 +111,6 @@ export function ContactSection() {
                         className="mt-0.5 inline-block text-sm font-medium text-[#FAF7F2] transition-colors hover:text-[#FFB347]"
                       >
                         {PROFILE.email}
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3.5">
-                    <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#34D399]" />
-                    <div>
-                      <p className="text-xs text-[#9E95A8]">Phone</p>
-                      <a
-                        href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
-                        className="mt-0.5 inline-block font-mono text-sm font-medium text-[#FAF7F2] transition-colors hover:text-[#34D399]"
-                      >
-                        {PROFILE.phone}
                       </a>
                     </div>
                   </div>

@@ -70,7 +70,6 @@ export const PROFILE = {
     'I bridge applied machine learning with defensive engineering. From benchmarking retrieval-augmented generation pipelines and parameter-efficient fine-tuning for low-resource languages to hardening Android security backends and inspecting enterprise TCP/IP traffic, my focus is building systems that are measurable, fast, and resilient in production.',
   location: 'Chandigarh, India',
   email: 'nikhilcu19@gmail.com',
-  phone: '+91 6395823448',
   hobbies: 'Meditation & Sanskrit Chanting',
   availability: 'Open to Opportunities',
 };
@@ -140,7 +139,7 @@ export const EXPLORE_PAGES = [
     route: 'contact' as const,
     number: '05',
     title: 'Contact & Socials',
-    description: 'Direct email, phone, GitHub, LinkedIn, YouTube, and instant message form.',
+    description: 'Direct email, GitHub, LinkedIn, YouTube, and instant message form.',
     meta: 'Say Hello',
   },
 ];

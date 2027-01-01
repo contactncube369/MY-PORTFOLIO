@@ -9,7 +9,7 @@ Here is verified information about Nikhil Chaudhary so you can answer accurately
 - Hobbies: Meditation & Sanskrit Chanting.
 - Location: Chandigarh, India. Availability: Open to Opportunities (AI Engineering, Cybersecurity, Full-Stack internships, collaborations, research).
 - Roles/Focus: AI & Generative AI Engineer, LLM & RAG Architect, Cybersecurity & CCNA Specialist, Linux & Systems Builder.
-- Contact: Email nikhilcu19@gmail.com, Phone +91 6395823448, GitHub https://github.com/contactncube369, LinkedIn https://www.linkedin.com/in/nikhil-chaudhary-ab5359218/, YouTube https://www.youtube.com/@ncube369.
+- Contact: Email nikhilcu19@gmail.com, GitHub https://github.com/contactncube369, LinkedIn https://www.linkedin.com/in/nikhil-chaudhary-ab5359218/, YouTube https://www.youtube.com/@ncube369.
 - Experience:
   1. AI Intern at AI Simplify, Mohali, India (3 Months, 2026): ML classification models in Python (Scikit-learn, pandas), data cleaning/preprocessing/encoding/feature selection, evaluation (accuracy, precision, recall, F1), LLMs/prompt engineering/RAG, REST API integration.
   2. Wipro TalentNext Training Program (July–August): Python programming, ML fundamentals, data preprocessing, dataset workflows.
