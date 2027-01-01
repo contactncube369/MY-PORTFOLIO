@@ -250,22 +250,6 @@ export function ContactSection() {
         </div>
       </section>
 
-      {/* Open Footer */}
-      <footer className="relative pt-1 pb-12">
-        <div aria-hidden="true" className="rainbow-rule-fade mx-auto mb-10 h-px max-w-6xl" />
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-5 sm:flex-row sm:px-6 lg:px-8">
-          <div className="text-center sm:text-left">
-            <p className="font-display text-sm font-semibold text-[#FAF7F2]">
-              {PROFILE.name}
-            </p>
-            <p className="mt-1 text-xs text-[#9E95A8]">
-              © {new Date().getFullYear()} Nikhil Chaudhary · {PROFILE.location}
-            </p>
-          </div>
-          <SocialLinksBar compact />
-        </div>
-      </footer>
-
       {/* Floating Pill Toast Confirmation */}
       <AnimatePresence>
         {toast && (

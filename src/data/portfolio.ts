@@ -99,12 +99,50 @@ export const SOCIAL_LINKS = {
 };
 
 export const NAV_LINKS = [
-  { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Certifications', href: '#certifications' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'About', route: 'about' as const, href: '#/' },
+  { label: 'Experience', route: 'experience' as const, href: '#/experience' },
+  { label: 'Projects', route: 'projects' as const, href: '#/projects' },
+  { label: 'Skills', route: 'skills' as const, href: '#/skills' },
+  { label: 'Certifications', route: 'certifications' as const, href: '#/certifications' },
+  { label: 'Contact', route: 'contact' as const, href: '#/contact' },
+];
+
+export const EXPLORE_PAGES = [
+  {
+    route: 'experience' as const,
+    number: '01',
+    title: 'Experience & Training',
+    description: 'AI internship at AI Simplify and Wipro TalentNext training program.',
+    meta: '2 Roles',
+  },
+  {
+    route: 'projects' as const,
+    number: '02',
+    title: 'Projects Showcase',
+    description: 'RAG benchmarking, PEFT/LoRA fine-tuning, phishing detection, and network monitoring.',
+    meta: '9 Projects',
+  },
+  {
+    route: 'skills' as const,
+    number: '03',
+    title: 'Technical Skills',
+    description: 'Languages, AI/LLM frameworks, backend databases, cybersecurity, and Linux systems.',
+    meta: '5 Domains',
+  },
+  {
+    route: 'certifications' as const,
+    number: '04',
+    title: 'Certifications',
+    description: 'Cisco CCNA 200-301 v1.1, Google GenAI, Meta iOS, Wipro Data Science, and Linux.',
+    meta: '5 Credentials',
+  },
+  {
+    route: 'contact' as const,
+    number: '05',
+    title: 'Contact & Socials',
+    description: 'Direct email, phone, GitHub, LinkedIn, YouTube, and instant message form.',
+    meta: 'Say Hello',
+  },
 ];
 
 export const EDUCATION: EducationItem[] = [

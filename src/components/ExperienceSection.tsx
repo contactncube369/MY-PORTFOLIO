@@ -91,7 +91,7 @@ export function ExperienceSection() {
                             {exp.location}
                           </span>
                         </div>
-                        <h3 className="mt-2 font-display text-2xl font-semibold text-[#FAF7F2] transition-transform duration-200 group-hover:translate-x-1 sm:text-[26px]">
+                        <h3 className="mt-2 font-display text-2xl font-semibold text-[#FAF7F2] sm:text-[26px]">
                           {exp.role}
                         </h3>
                       </div>

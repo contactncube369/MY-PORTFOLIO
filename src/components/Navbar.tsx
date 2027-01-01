@@ -2,59 +2,46 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { NAV_LINKS, PROFILE, PROFILE_IMAGE_PATH } from '../data/portfolio';
+import type { PageRoute } from '../utils/routingAndChat';
 
-export function Navbar() {
+interface NavbarProps {
+  currentRoute: PageRoute;
+  onNavigate: (route: PageRoute) => void;
+}
+
+export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeId, setActiveId] = useState('');
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 28);
-      const scrollPos = window.scrollY + 140;
-      let current = '';
-      for (const link of NAV_LINKS) {
-        const id = link.href.slice(1);
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= scrollPos) {
-          current = id;
-        }
-      }
-      setActiveId(current);
-    };
-
+    const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    route: PageRoute,
+  ) => {
     e.preventDefault();
     setMobileOpen(false);
-    const id = href.slice(1);
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    onNavigate(route);
   };
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-200 ${
         scrolled
-          ? 'bg-[#09080C]/90 shadow-[0_10px_34px_rgba(0,0,0,0.5)]'
-          : 'bg-[#09080C]/55'
+          ? 'bg-[#09080C]/92 shadow-[0_10px_34px_rgba(0,0,0,0.5)]'
+          : 'bg-[#09080C]/60'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-6 lg:px-8">
-        {/* Subtle circular rainbow-ring avatar + single-line Brand wordmark */}
+        {/* Subtle circular rainbow-ring avatar + Brand wordmark */}
         <a
-          href="#top"
-          onClick={(e) => {
-            e.preventDefault();
-            setMobileOpen(false);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
+          href="#/"
+          onClick={(e) => handleNavClick(e, 'about')}
           className="flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB347]"
         >
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-tr from-[#FF5E7E] via-[#FFB347] to-[#A855F7] p-[1.5px]">
@@ -70,15 +57,16 @@ export function Navbar() {
           </span>
         </a>
 
-        {/* Desktop smooth-scroll nav links */}
+        {/* Desktop dedicated-page nav links */}
         <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
           {NAV_LINKS.map((link) => {
-            const isActive = activeId === link.href.slice(1);
+            const isActive = currentRoute === link.route;
             return (
               <a
-                key={link.href}
+                key={link.route}
                 href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
+                aria-current={isActive ? 'page' : undefined}
+                onClick={(e) => handleNavClick(e, link.route)}
                 className={`relative shrink-0 whitespace-nowrap py-1 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB347] rounded ${
                   isActive ? 'rainbow-text font-semibold' : 'text-[#C8C2CC] hover:text-[#FAF7F2]'
                 }`}
@@ -96,7 +84,7 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Mobile menu button (unboxed circular icon) */}
+        {/* Mobile menu button */}
         <div className="flex shrink-0 items-center md:hidden">
           <button
             type="button"
@@ -110,11 +98,11 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Subtle rainbow bottom hairline when scrolled */}
+      {/* Subtle rainbow bottom hairline */}
       <div
         aria-hidden="true"
         className={`rainbow-rule-fade h-px w-full transition-opacity duration-300 ${
-          scrolled ? 'opacity-100' : 'opacity-0'
+          scrolled ? 'opacity-100' : 'opacity-60'
         }`}
       />
 
@@ -131,12 +119,13 @@ export function Navbar() {
           >
             <div className="flex flex-col">
               {NAV_LINKS.map((link) => {
-                const isActive = activeId === link.href.slice(1);
+                const isActive = currentRoute === link.route;
                 return (
                   <a
-                    key={link.href}
+                    key={link.route}
                     href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={(e) => handleNavClick(e, link.route)}
                     className={`border-b border-white/[0.06] py-3 text-sm font-medium transition-colors last:border-b-0 ${
                       isActive
                         ? 'rainbow-text font-semibold'

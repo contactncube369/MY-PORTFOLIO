@@ -6,6 +6,7 @@ import { AnimatedProfile } from './AnimatedProfile';
 import { HeroScene3D } from './HeroScene3D';
 import { MagneticButton } from './MagneticButton';
 import { SocialLinksBar } from './SocialLinksBar';
+import type { PageRoute } from '../utils/routingAndChat';
 
 function useTypingCycle(phrases: string[]) {
   const [phraseIndex, setPhraseIndex] = useState(0);
@@ -49,20 +50,17 @@ function useTypingCycle(phrases: string[]) {
   return displayText;
 }
 
-export function HeroSection() {
-  const typedRole = useTypingCycle(PROFILE.roles);
+interface HeroSectionProps {
+  onNavigate: (route: PageRoute) => void;
+}
 
-  const scrollToSection = (id: string) => {
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+export function HeroSection({ onNavigate }: HeroSectionProps) {
+  const typedRole = useTypingCycle(PROFILE.roles);
 
   return (
     <section
       id="top"
-      className="relative flex min-h-screen items-center overflow-hidden pt-20 pb-16 sm:pt-24 sm:pb-20"
+      className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-28 sm:pt-28 sm:pb-24"
     >
       {/* Interactive Three.js 3D Rainbow Neural Core */}
       <HeroScene3D />
@@ -74,7 +72,7 @@ export function HeroSection() {
       />
 
       {/* Foreground Split Content */}
-      <div className="relative z-20 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-5 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+      <div className="relative z-20 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-5 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
         {/* Intro Column */}
         <motion.div
           className="order-2 flex flex-col items-start lg:order-1 lg:col-span-7"
@@ -115,19 +113,19 @@ export function HeroSection() {
           </p>
 
           {/* Primary CTAs */}
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <MagneticButton variant="primary" onClick={() => scrollToSection('projects')}>
+          <div className="mt-6 flex flex-wrap items-center gap-3.5 sm:mt-8 sm:gap-4">
+            <MagneticButton variant="primary" onClick={() => onNavigate('projects')}>
               <span>View Projects</span>
               <ArrowDownRight className="h-4 w-4" />
             </MagneticButton>
-            <MagneticButton variant="secondary" onClick={() => scrollToSection('contact')}>
+            <MagneticButton variant="secondary" onClick={() => onNavigate('contact')}>
               <Mail className="h-4 w-4" />
               <span>Contact Me</span>
             </MagneticButton>
           </div>
 
           {/* Open Social Links Bar */}
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-5 flex flex-col items-start gap-2.5 pr-20 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 sm:pr-0">
             <SocialLinksBar />
             <span
               aria-hidden="true"

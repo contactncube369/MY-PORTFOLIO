@@ -8,6 +8,11 @@ import {
   filterProjectsByCategory,
   validateContactForm,
 } from './portfolioLogic';
+import {
+  parseHashRoute,
+  routeToHash,
+  sanitizeChatHistory,
+} from './routingAndChat';
 
 test('filterProjectsByCategory returns all 9 projects for All', () => {
   const result = filterProjectsByCategory(PROJECTS, 'All');
@@ -83,3 +88,38 @@ test('buildContactMailtoUrl encodes recipient, subject, and body cleanly', () =>
   assert.ok(url.includes(encodeURIComponent('Email: aarav@example.com')));
   assert.ok(url.includes(encodeURIComponent('Let us collaborate on AI & security!')));
 });
+
+test('parseHashRoute and routeToHash map all 6 dedicated pages accurately', () => {
+  assert.equal(parseHashRoute(''), 'about');
+  assert.equal(parseHashRoute('#/'), 'about');
+  assert.equal(parseHashRoute('#/about'), 'about');
+  assert.equal(parseHashRoute('#/experience'), 'experience');
+  assert.equal(parseHashRoute('#/projects'), 'projects');
+  assert.equal(parseHashRoute('#/skills'), 'skills');
+  assert.equal(parseHashRoute('#/certifications'), 'certifications');
+  assert.equal(parseHashRoute('#/contact'), 'contact');
+  assert.equal(parseHashRoute('#/unknown'), 'about');
+
+  assert.equal(routeToHash('about'), '#/');
+  assert.equal(routeToHash('projects'), '#/projects');
+  assert.equal(routeToHash('contact'), '#/contact');
+});
+
+test('sanitizeChatHistory validates user messages and rejects invalid inputs', () => {
+  assert.equal(sanitizeChatHistory([]).valid, false);
+  assert.equal(sanitizeChatHistory([{ role: 'model', text: 'hi' }]).valid, false);
+  assert.equal(
+    sanitizeChatHistory([{ role: 'user', text: 'a'.repeat(2005) }]).valid,
+    false,
+  );
+
+  const ok = sanitizeChatHistory([
+    { role: 'user', text: '  Hello Pengu!  ' },
+    { role: 'model', text: 'Hi there!' },
+    { role: 'user', text: 'Tell me about Nikhil.' },
+  ]);
+  assert.equal(ok.valid, true);
+  assert.equal(ok.messages.length, 3);
+  assert.equal(ok.messages[0].text, 'Hello Pengu!');
+});
+
